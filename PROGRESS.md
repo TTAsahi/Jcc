@@ -17,15 +17,15 @@
 - 清单权限（INTERNET 等）、`assets/gamedata` 种子复制：按 SPEC 分别属于 M2 / M5，M0 未做。
 - 未建立启动图标，使用系统默认图标。
 
-**验证状态（务必先读）**
-- 开发沙盒没有 Android SDK，也无法访问 Google Maven，因此 **`./gradlew assembleDebug` 与 `./gradlew testDebugUnitTest` 尚未在 Gradle 下执行**，Compose / Room 注解处理部分未经编译。
-- 已做的验证：用独立 kotlinc 2.0.20 编译 `core/settings` 与 `data` 的纯逻辑代码，配合 Room / JUnit / runTest 的最小桩，运行了全部 14 个测试，均通过；去掉互斥锁后并发测试会失败（250 ≠ 1200），说明测试有效。
-- 本机需自行运行上述两条命令，再提交 git commit（`M0: 工程骨架 + Room + 设置页`）。
-- 没有本地环境时：把仓库推到 GitHub，`.github/workflows/android.yml` 会在 GitHub 的机器上跑同样两条命令，并上传测试报告与 debug APK（Actions 页面 → 对应运行 → Artifacts）。
+**验证状态**
+- GitHub Actions（仓库 TTAsahi/Jcc，提交 bdcdef8，Run #1）：`./gradlew assembleDebug testDebugUnitTest` 一次通过，用时 2 分 26 秒，产出 `app-debug-apk`（7.86 MB）与 `test-reports`。依赖版本组合在 Actions 上解析和编译成功。
+- 开发沙盒本身没有 Android SDK，也无法访问 Google Maven；纯逻辑部分另用独立 kotlinc 配桩跑过 14 个测试，去掉互斥锁后并发测试会失败（250 ≠ 1200），说明测试有效。
+- 尚未完成：真机验收（见验收清单）；`testDebugUnitTest` 的具体通过数需在 Actions 的 `test-reports` 里确认。
+- Actions 页面有两条 Node.js 20 弃用警告（actions/checkout@v4 等），不影响结果，M10 打磨时再升级。
 
 **已知问题**
 - 测试方法名使用中文。若在非 UTF-8 的 locale（如部分 Docker / CI）下运行，可能出现 `NoClassDefFoundError` 且类名乱码；设置 `LC_ALL=C.UTF-8` 即可。`gradle.properties` 已设 `-Dfile.encoding=UTF-8`。
-- 依赖版本（AGP 8.5.2 / Kotlin 2.0.20 / KSP 2.0.20-1.0.25 / Compose BOM 2024.09.00 / Room 2.6.1 等）为按记忆选定的组合，尚未经 Gradle 解析验证。需要 JDK 17 及以上、Android SDK Platform 34。
+- 依赖版本（AGP 8.5.2 / Kotlin 2.0.20 / KSP 2.0.20-1.0.25 / Compose BOM 2024.09.00 / Room 2.6.1 等）为选定的组合，已在 Actions 上解析通过。需要 JDK 17 及以上、Android SDK Platform 34。
 
 **下一步**
 - 用户在真机完成 M0 验收后，开始 M1（授权流 + FrameSource）。
