@@ -1,0 +1,2041 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "game": "金铲铲之战",
+    "season": "S19 棱彩音乐盛典",
+    "patch": "19.1a（2026-12-10）",
+    "released": "2026-12-03",
+    "compiled": "2026-12-15",
+    "schema_note": "每项带 confidence：high / medium / low / default_unverified / unknown / name_only；unknown 与 null 表示未取得，禁止凭记忆补全",
+    "clients": "移动端与PC端(Beta)互通"
+  },
+  "_gaps": [
+    "traits：另有约30个羁绊只有名称（confidence=name_only）；已有成员列表的羁绊也多为不完整，champions[].traits_status=partial/unknown 的弈子需补全",
+    "champions：94名名称与费用已核对；无技能、无属性、无推荐装备；34名左右弈子尚无任何羁绊信息",
+    "items：成装全表、效果、纹章配方、神器/光明/远古装备未取得",
+    "augments：全季341个，此处仅30个样本且带阶位，不可当作封闭名单",
+    "rules：升级经验表、各等级刷新概率、牌库张数、棋盘人口均未取得；reroll/买经验/被动经验/利息为往季默认值，S19未核实",
+    "stage_structure：仅有强化符文阶段（推测），PvE/选秀回合与各阶段时长未取得",
+    "名称差异：赛前资料与赛后/官方公告有叫法差异（超流行乐/高能流行、摇滚乐/摇滚恶魔、迅捷攻手/迅击鼓手、保镖/护卫、安可/炫音返场、塔莉垭/塔莉娅等），已用 aliases 记录"
+  ],
+  "_sources": [
+    "游侠网 S19 棋子大全 / 羁绊大全 / 阵容大全（m.ali213.net，2026-11-24 起）",
+    "云顶之弈官方：第19赛季——棱彩音乐盛典概览（lol.qq.com，仅取到离子火花/K/DA/摇滚恶魔成员）",
+    "金铲铲阵容库 S19 资料页（jcc.np5.top）：部分弈子羁绊与强化符文",
+    "天极下载：S19 解锁弈子名单；游戏爱好者/九游：各费用弈子数量",
+    "17173：19.1 / 19.1a 版本公告"
+  ],
+  "champions": [
+    {
+      "name": "伊莉丝",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "离子火花",
+        "泰坦"
+      ],
+      "traits_status": "complete(pre-release names)"
+    },
+    {
+      "name": "佐伊",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "海洋之歌",
+        "黑魔法师"
+      ],
+      "traits_status": "complete(pre-release names)"
+    },
+    {
+      "name": "凯南",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "真实伤害",
+        "保镖"
+      ],
+      "traits_status": "complete(pre-release names)"
+    },
+    {
+      "name": "凯隐",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "心之钢"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "卡特琳娜",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "古典乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "可酷伯",
+      "cost": 1,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "高能流行"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "吉格斯",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "高能流行",
+        "黑魔法师",
+        "迅击鼓手"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "塔里克",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "海洋之歌",
+        "主唱"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "奥拉夫",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "摇滚乐",
+        "主唱"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "妮蔻",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "K/DA",
+        "天才",
+        "安可"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "瑟提",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "纳尔",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "芸阿娜",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "离子火花"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "莉莉娅",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "K/DA"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "韦鲁斯",
+      "cost": 1,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "摇滚乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "伊泽瑞尔",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "俄洛伊",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "内瑟斯",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "古典乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "卡尔萨斯",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "卡蜜尔",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "摇滚乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "卢锡安",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "爵士乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "古拉加斯",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "K/DA"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "奇亚娜",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "真实伤害"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "安妮",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "离子火花"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "崔丝塔娜",
+      "cost": 2,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "高能流行"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "拉克丝",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "离子火花"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "烈娜塔",
+      "cost": 2,
+      "aliases": [
+        "烈娜塔·戈拉斯克"
+      ],
+      "locked": false,
+      "traits": [
+        "古典乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "璐璐",
+      "cost": 2,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "高能流行"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "艾希",
+      "cost": 2,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "海洋之歌",
+        "迅击鼓手"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "莎弥拉",
+      "cost": 2,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "古典乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "萨勒芬妮",
+      "cost": 2,
+      "aliases": [],
+      "locked": true,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "贾克斯",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "雷克顿",
+      "cost": 2,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "伊芙琳",
+      "cost": 3,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "K/DA"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "佛耶戈",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "加里奥",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "爵士乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "卡莎",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "K/DA"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "奎桑提",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "巴德",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "爵士乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "布隆",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "德莱文",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "提伯斯",
+      "cost": 3,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "离子火花"
+      ],
+      "traits_status": "partial",
+      "unlock": "上场一名携带装备的二星【安妮】"
+    },
+    {
+      "name": "斯维因",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "摇滚乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "玛尔扎哈",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "艾克",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "真实伤害"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "贝蕾亚",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "离子火花"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "赛娜",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "真实伤害"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "辛德拉",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "阿木木",
+      "cost": 3,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "亚索",
+      "cost": 4,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "真实伤害"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "凯尔",
+      "cost": 4,
+      "aliases": [],
+      "locked": true,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "孙悟空",
+      "cost": 4,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "国风"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "希瓦娜",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "离子火花"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "悠米",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "扎克",
+      "cost": 4,
+      "aliases": [],
+      "locked": true,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "拉露恩",
+      "cost": 4,
+      "aliases": [],
+      "locked": true,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "格雷福斯",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "梅尔",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "永恩",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "洛克",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "摇滚乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "烬",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "古典乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "盖伦",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "约里克",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "蕾欧娜",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "K/DA"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "薇恩",
+      "cost": 4,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "摇滚乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "金克丝",
+      "cost": 4,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "离子火花"
+      ],
+      "traits_status": "partial",
+      "unlock": "一名【离子火花】或【制作人】弈子携带3件装备"
+    },
+    {
+      "name": "锤石",
+      "cost": 4,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "古典乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "阿利斯塔",
+      "cost": 4,
+      "aliases": [],
+      "locked": true,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "阿狸",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "K/DA"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "阿萝拉",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "离子火花"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "霞",
+      "cost": 4,
+      "aliases": [],
+      "locked": false,
+      "traits": [
+        "国风"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "努努和威朗普",
+      "cost": 5,
+      "aliases": [
+        "努努"
+      ],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "厄斐琉斯",
+      "cost": 5,
+      "aliases": [],
+      "locked": true,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "厄运小姐",
+      "cost": 5,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "塔莉垭",
+      "cost": 5,
+      "aliases": [
+        "塔莉娅"
+      ],
+      "locked": true,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "奈德丽",
+      "cost": 5,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "崔斯特",
+      "cost": 5,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "弗拉基米尔",
+      "cost": 5,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "古典乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "提莫",
+      "cost": 5,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "高能流行"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "李青",
+      "cost": 5,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "国风"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "格温",
+      "cost": 5,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "离子火花"
+      ],
+      "traits_status": "partial",
+      "unlock": "【离子火花】粉丝欢呼250次"
+    },
+    {
+      "name": "泽丽",
+      "cost": 5,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "派克",
+      "cost": 5,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "摇滚乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "芮尔",
+      "cost": 5,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "莫德凯撒",
+      "cost": 5,
+      "aliases": [],
+      "locked": true,
+      "traits": "unknown",
+      "traits_status": "unknown",
+      "unlock": "拥有共计10星级的不同【五杀乐队】弈子"
+    },
+    {
+      "name": "蒙多医生",
+      "cost": 5,
+      "aliases": [
+        "蒙多"
+      ],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "蔚",
+      "cost": 5,
+      "aliases": [],
+      "locked": false,
+      "traits": "unknown",
+      "traits_status": "unknown"
+    },
+    {
+      "name": "迦娜",
+      "cost": 5,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "国风"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "阿卡丽(K/DA)",
+      "cost": 5,
+      "aliases": [
+        "KDA阿卡丽",
+        "K/DA阿卡丽"
+      ],
+      "locked": true,
+      "traits": [
+        "K/DA"
+      ],
+      "traits_status": "partial",
+      "unlock": "除阿卡丽(真实伤害)以外，已解锁的【K/DA】非重复星级总数达到7"
+    },
+    {
+      "name": "阿卡丽(真实伤害)",
+      "cost": 5,
+      "aliases": [
+        "真实伤害阿卡丽"
+      ],
+      "locked": true,
+      "traits": [
+        "真实伤害"
+      ],
+      "traits_status": "partial",
+      "unlock": "在未解锁阿卡丽(K/DA)的情况下，获得150真实伤害闪耀值"
+    },
+    {
+      "name": "史密奇",
+      "cost": 7,
+      "aliases": [
+        "史密斯"
+      ],
+      "locked": true,
+      "traits": [
+        "爵士乐"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "洛",
+      "cost": 7,
+      "aliases": [],
+      "locked": true,
+      "traits": "unknown",
+      "traits_status": "unknown",
+      "unlock": "unknown"
+    },
+    {
+      "name": "纳什男爵",
+      "cost": 7,
+      "aliases": [],
+      "locked": true,
+      "traits": [
+        "怪兽乐队"
+      ],
+      "traits_status": "partial"
+    },
+    {
+      "name": "娑娜",
+      "cost": 7,
+      "aliases": [],
+      "locked": true,
+      "traits": [],
+      "traits_status": "cameo",
+      "note": "7费；在多个羁绊中为客串，释放技能给全队不同加成；traits 留空"
+    }
+  ],
+  "traits": [
+    {
+      "name": "国风",
+      "aliases": [],
+      "breakpoints": [
+        2,
+        3,
+        4
+      ],
+      "members": [
+        "孙悟空",
+        "霞",
+        "迦娜",
+        "李青"
+      ],
+      "effect_summary": "弈子获得随玩家等级提高的属性；4国风时二选一卷轴（其一开启通往11级的险途）",
+      "confidence": "high"
+    },
+    {
+      "name": "爵士乐",
+      "aliases": [],
+      "breakpoints": [
+        2,
+        3,
+        4
+      ],
+      "members": [
+        "卢锡安",
+        "加里奥",
+        "巴德",
+        "史密奇"
+      ],
+      "effect_summary": "每个额外激活的羁绊（唯一羁绊除外）给全队生命值与伤害增幅：2/3/4档每个额外羁绊提供 1.5%/2.5%/3.5% 生命、1%/1.5%/2% 增幅",
+      "confidence": "high"
+    },
+    {
+      "name": "高能流行",
+      "aliases": [
+        "超流行乐",
+        "高能流行乐"
+      ],
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "members": [
+        "可酷伯",
+        "吉格斯",
+        "璐璐",
+        "崔丝塔娜",
+        "提莫"
+      ],
+      "effect_summary": "弈子获得生命与攻速；每回合按星级累计热力值（3/6/12/40），达到热力等级解锁奖励；2档+100生命+10%攻速，3档+200/15%，4档+300/20%，5档+500/30%",
+      "confidence": "high",
+      "note": "游戏内更可能叫「高能流行」（官方更新公告用此名）；赛前资料叫「超流行乐」"
+    },
+    {
+      "name": "真实伤害",
+      "aliases": [],
+      "breakpoints": [
+        3,
+        5
+      ],
+      "members": [
+        "凯南",
+        "奇亚娜",
+        "艾克",
+        "赛娜",
+        "亚索",
+        "阿卡丽(真实伤害)"
+      ],
+      "effect_summary": "唱片A/B两面：A面连胜累计闪耀值并造成额外真实伤害，B面连败累计闪耀值并回血/经验；每隔4回合可兑换奖励；5档有棱彩效果",
+      "confidence": "high",
+      "note": "娑娜为客串，不计入成员"
+    },
+    {
+      "name": "K/DA",
+      "aliases": [],
+      "breakpoints": [
+        3,
+        5,
+        7,
+        10,
+        13,
+        15
+      ],
+      "members": [
+        "莉莉娅",
+        "妮蔻",
+        "古拉加斯",
+        "伊芙琳",
+        "卡莎",
+        "阿狸",
+        "蕾欧娜",
+        "阿卡丽(K/DA)"
+      ],
+      "effect_summary": "档位按成员「总星级」而非人数；星级总数解锁新歌并给各类强化（游侠网另列21星档）",
+      "confidence": "high",
+      "note": "娑娜为客串"
+    },
+    {
+      "name": "古典乐",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [
+        "卡特琳娜",
+        "内瑟斯",
+        "烈娜塔",
+        "莎弥拉",
+        "锤石",
+        "烬",
+        "弗拉基米尔"
+      ],
+      "effect_summary": "可魅惑敌人并叠加增伤；档位未取得（仅知有2档）",
+      "confidence": "medium"
+    },
+    {
+      "name": "离子火花",
+      "aliases": [],
+      "breakpoints": [
+        3,
+        5,
+        7,
+        10
+      ],
+      "members": [
+        "伊莉丝",
+        "芸阿娜",
+        "安妮",
+        "拉克丝",
+        "贝蕾亚",
+        "提伯斯",
+        "阿萝拉",
+        "金克丝",
+        "希瓦娜",
+        "格温"
+      ],
+      "effect_summary": "粉丝每4秒送礼物助威，成员获得生命值；3/5/7档依次强化（100/250/550生命+信函/专属礼物/每2场对战给金币与消耗品），10档粉丝冲上舞台",
+      "confidence": "high"
+    },
+    {
+      "name": "摇滚乐",
+      "aliases": [
+        "摇滚恶魔"
+      ],
+      "breakpoints": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "members": [
+        "奥拉夫",
+        "韦鲁斯",
+        "卡蜜尔",
+        "斯维因",
+        "洛克",
+        "薇恩",
+        "派克"
+      ],
+      "effect_summary": "官方云顶概览称「摇滚恶魔」：成员获得物理/法术加成，随存活时间叠加",
+      "confidence": "medium",
+      "note": "成员来自云顶之弈官方概览，金铲铲内叫法待核对"
+    },
+    {
+      "name": "五杀摇滚",
+      "aliases": [
+        "五杀乐队",
+        "五杀"
+      ],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "五杀乐队：敌方单位首次跌破10%生命值即被处决；其棱彩羁绊需达成条件解锁",
+      "confidence": "low",
+      "note": "成员未取得权威列表；以下为某强势阵容里的9名弈子，其中7名激活五杀（不是全部都属于五杀）",
+      "members_uncertain": [
+        "凯尔",
+        "莫德凯撒",
+        "约里克",
+        "斯维因",
+        "洛克",
+        "佛耶戈",
+        "卡尔萨斯",
+        "奥拉夫",
+        "纳尔"
+      ]
+    },
+    {
+      "name": "海洋之歌",
+      "aliases": [],
+      "breakpoints": [
+        3,
+        5,
+        7
+      ],
+      "members": [
+        "佐伊",
+        "艾希",
+        "塔里克"
+      ],
+      "effect_summary": "获得可放置乐器，为相邻友军提供加成并每3秒回复2%生命",
+      "confidence": "medium",
+      "note": "成员列表不完整"
+    },
+    {
+      "name": "泰坦",
+      "aliases": [],
+      "breakpoints": [
+        2,
+        4,
+        6
+      ],
+      "members": [
+        "伊莉丝"
+      ],
+      "effect_summary": "全队+最大生命，泰坦获得更多",
+      "confidence": "low",
+      "note": "成员不完整；该名称仅见于赛前资料，可能已更名"
+    },
+    {
+      "name": "黑魔法师",
+      "aliases": [],
+      "breakpoints": [
+        2,
+        4,
+        6
+      ],
+      "members": [
+        "佐伊",
+        "吉格斯"
+      ],
+      "effect_summary": "全队获得法强，黑魔法师获得更多",
+      "confidence": "low",
+      "note": "成员不完整；该名称仅见于赛前资料"
+    },
+    {
+      "name": "保镖",
+      "aliases": [],
+      "breakpoints": [
+        2,
+        4,
+        6
+      ],
+      "members": [
+        "凯南"
+      ],
+      "effect_summary": "至少一名保镖存活时全队获得护甲魔抗，保镖更多",
+      "confidence": "low",
+      "note": "成员不完整；该名称仅见于赛前资料，赛后资料有「护卫」，二者关系未核实"
+    },
+    {
+      "name": "迅击鼓手",
+      "aliases": [
+        "迅捷攻手"
+      ],
+      "breakpoints": null,
+      "members": [
+        "艾希",
+        "吉格斯"
+      ],
+      "effect_summary": "攻速向羁绊",
+      "confidence": "low",
+      "note": "成员不完整；赛前资料称「迅捷攻手」，赛后阵容页称「迅击鼓手」，是否同一羁绊未核实"
+    },
+    {
+      "name": "主唱",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [
+        "塔里克",
+        "奥拉夫"
+      ],
+      "effect_summary": "",
+      "confidence": "low",
+      "note": "成员不完整"
+    },
+    {
+      "name": "天才",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [
+        "妮蔻"
+      ],
+      "effect_summary": "",
+      "confidence": "low",
+      "note": "成员不完整"
+    },
+    {
+      "name": "安可",
+      "aliases": [
+        "炫音返场"
+      ],
+      "breakpoints": null,
+      "members": [
+        "妮蔻"
+      ],
+      "effect_summary": "",
+      "confidence": "low",
+      "note": "成员不完整"
+    },
+    {
+      "name": "怪兽乐队",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [
+        "纳什男爵"
+      ],
+      "effect_summary": "纳什男爵专属单人羁绊；需玛尔扎哈集齐5种乐器并打满伤害才可召唤",
+      "confidence": "medium"
+    },
+    {
+      "name": "心之钢",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [
+        "凯隐"
+      ],
+      "effect_summary": "本命选择机制回归；7档为已知档位之一",
+      "confidence": "low",
+      "note": "成员与档位不完整"
+    },
+    {
+      "name": "酷炫节拍",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "电子舞曲",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "R&B",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "独立音乐",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "情绪摇滚",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "作曲人",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "乡村音乐",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "合成器浪潮",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "迪斯科",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "哥特",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "风之祝福",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "即兴说唱",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "节奏大师",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "流浪乐队",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "气氛担当",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "探戈灵魂",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "旋律之心",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "8位电玩乐",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "唱片大亨",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "制作人",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "幻翎BOYS",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "经纪人",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "花式射手",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "编舞师",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "非主流",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "护卫",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "舞者",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "法师",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "合奏",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "主宰",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    },
+    {
+      "name": "大触打击乐",
+      "aliases": [],
+      "breakpoints": null,
+      "members": [],
+      "effect_summary": "unknown",
+      "confidence": "name_only"
+    }
+  ],
+  "items": {
+    "components": [
+      {
+        "name": "暴风大剑",
+        "confidence": "high"
+      },
+      {
+        "name": "反曲之弓",
+        "confidence": "high"
+      },
+      {
+        "name": "无用大棒",
+        "confidence": "high"
+      },
+      {
+        "name": "女神之泪",
+        "confidence": "high"
+      },
+      {
+        "name": "锁子甲",
+        "confidence": "high"
+      },
+      {
+        "name": "负极斗篷",
+        "confidence": "high"
+      },
+      {
+        "name": "巨人腰带",
+        "confidence": "high"
+      },
+      {
+        "name": "拳套",
+        "confidence": "high"
+      },
+      {
+        "name": "金铲铲",
+        "aliases": [
+          "金铲子"
+        ],
+        "note": "与基础装备合成转职纹章；S19纹章具体配方未核实",
+        "confidence": "medium"
+      }
+    ],
+    "completed_recipes": [
+      {
+        "name": "无尽之刃",
+        "recipe": [
+          "暴风大剑",
+          "拳套"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "name": "朔极之矛",
+        "aliases": [
+          "青龙刀"
+        ],
+        "recipe": [
+          "暴风大剑",
+          "女神之泪"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "name": "最后的轻语",
+        "aliases": [
+          "轻语"
+        ],
+        "recipe": [
+          "反曲之弓",
+          "拳套"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "name": "鬼索的狂暴之刃",
+        "aliases": [
+          "羊刀"
+        ],
+        "recipe": [
+          "反曲之弓",
+          "无用大棒"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "name": "石像鬼石板甲",
+        "aliases": [
+          "石像鬼",
+          "板甲"
+        ],
+        "recipe": [
+          "锁子甲",
+          "负极斗篷"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "name": "狂徒铠甲",
+        "aliases": [
+          "狂徒"
+        ],
+        "recipe": [
+          "巨人腰带",
+          "巨人腰带"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "name": "日炎斗篷",
+        "aliases": [
+          "日炎"
+        ],
+        "recipe": [
+          "锁子甲",
+          "巨人腰带"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "name": "破防者",
+        "aliases": [
+          "破防"
+        ],
+        "recipe": [
+          "巨人腰带",
+          "拳套"
+        ],
+        "confidence": "low"
+      }
+    ],
+    "note": "成装配方来自往季资料，仅保留在S19阵容攻略里出现过名字的几件；S19成装全表、效果、纹章配方、神器/光明/远古装备均未取得，需游戏内核对。",
+    "complete": false
+  },
+  "augments": {
+    "complete": false,
+    "total_in_season": 341,
+    "samples": [
+      {
+        "name": "节外生枝",
+        "tier": "银色",
+        "category": "羁绊",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "获得1个随机纹章",
+        "rating": null
+      },
+      {
+        "name": "节外生枝+",
+        "tier": "银色",
+        "category": "羁绊",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "获得1个随机纹章和1个装备重铸器",
+        "rating": null
+      },
+      {
+        "name": "一二二三",
+        "tier": "银色",
+        "category": "经济",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "获得2个1费、2个2费、1个3费弈子",
+        "rating": null
+      },
+      {
+        "name": "弈子配送",
+        "tier": "银色",
+        "category": "经济",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "获得3个2费弈子，6个回合后再获得3个",
+        "rating": null
+      },
+      {
+        "name": "高瞻远瞩",
+        "tier": "银色",
+        "category": "经济",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "失去20玩家生命值，5个玩家对战回合后获得3个4费弈子和5金币",
+        "rating": null
+      },
+      {
+        "name": "黑铁资产",
+        "tier": "银色",
+        "category": "装备",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "获得1个基础装备锻造器和3金币",
+        "rating": null
+      },
+      {
+        "name": "基础装备自助餐",
+        "tier": "银色",
+        "category": "装备",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "获得1个随机基础装备；之后每次将获得基础装备时改为获得基础装备锻造器",
+        "rating": null
+      },
+      {
+        "name": "世界巡演",
+        "tier": "银色",
+        "category": "装备",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "每完成6场玩家对战，获得1个成装锻造器",
+        "rating": null
+      },
+      {
+        "name": "潘朵拉的备战席",
+        "tier": "银色",
+        "category": "其他",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "获得1个随机黄金阶强化符文，并失去5金币",
+        "rating": null
+      },
+      {
+        "name": "奇妙二重奏",
+        "tier": "银色",
+        "category": "战力",
+        "stages": [
+          "3-2",
+          "4-2"
+        ],
+        "desc": "两两成组且与其他友军隔开的友军获得3%伤害减免和5%伤害增幅",
+        "rating": null
+      },
+      {
+        "name": "战士们会飞 II",
+        "tier": "银色",
+        "category": "战力",
+        "stages": [
+          "3-2",
+          "4-2"
+        ],
+        "desc": "战士和刺客移动更快并获得10%攻速，生命低于50%时加成翻倍",
+        "rating": null
+      },
+      {
+        "name": "重聚演出",
+        "tier": "银色",
+        "category": "羁绊",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "获得总价值10金币的弈子，这些弈子有共同羁绊",
+        "rating": null
+      },
+      {
+        "name": "暴击符文+",
+        "tier": "银色",
+        "category": "经济",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "获得14金币，队伍获得1%暴击几率",
+        "rating": null
+      },
+      {
+        "name": "变形重组器",
+        "tier": "银色",
+        "category": "其他",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "棋盘上弈子永久变为高1费的随机弈子（最高5费），获得2个装备拆卸器和3次免费刷新",
+        "rating": null
+      },
+      {
+        "name": "后期专家",
+        "tier": "银色",
+        "category": "经济",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "到达9级时提供27金币",
+        "rating": null
+      },
+      {
+        "name": "四四拍",
+        "tier": "银色",
+        "category": "经济",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "立刻获得4金币、4弈士生命值和4次商店刷新；4回合后获得1个随机4费弈子",
+        "rating": null
+      },
+      {
+        "name": "坦克学徒",
+        "tier": "银色",
+        "category": "装备",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "获得1个巨人腰带；3个玩家对战回合后获得1个负极斗篷",
+        "rating": null
+      },
+      {
+        "name": "战士学徒",
+        "tier": "银色",
+        "category": "装备",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "获得拳套；3个玩家对战回合后获得1个锁子甲",
+        "rating": null
+      },
+      {
+        "name": "射手学徒",
+        "tier": "银色",
+        "category": "装备",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "获得1个反曲之弓；3个玩家对战回合后获得1个暴风大剑",
+        "rating": null
+      },
+      {
+        "name": "法师学徒",
+        "tier": "银色",
+        "category": "装备",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "获得1个女神之泪；3个玩家对战回合后获得1个无用大棒",
+        "rating": null
+      },
+      {
+        "name": "小小福袋",
+        "tier": "银色",
+        "category": "装备",
+        "stages": [
+          "3-2",
+          "4-2"
+        ],
+        "desc": "提供2件随机基础装备",
+        "rating": null
+      },
+      {
+        "name": "白银命运++",
+        "tier": "银色",
+        "category": "其他",
+        "stages": [
+          "4-2"
+        ],
+        "desc": "获得1个随机白银阶强化符文和7金币",
+        "rating": null
+      },
+      {
+        "name": "嗨翻整夜",
+        "tier": "金色",
+        "category": "羁绊",
+        "stages": [
+          "2-1",
+          "3-2",
+          "4-2"
+        ],
+        "desc": "摇滚乐弈子获得10%物理/法术加成，地狱偶像每存活2秒再加1%；获得3个摇滚乐弈子",
+        "rating": null
+      },
+      {
+        "name": "后排蓝图",
+        "tier": "金色",
+        "category": "羁绊",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "获得1个3费非坦克弈子和1个对应职业纹章",
+        "rating": null
+      },
+      {
+        "name": "后期收益",
+        "tier": "金色",
+        "category": "经济",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "每个玩家战斗回合开始时获得2经验；5费弈子获得12%生命和12%攻速",
+        "rating": null
+      },
+      {
+        "name": "蔓延之根",
+        "tier": "金色",
+        "category": "羁绊",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "获得1个随机纹章，3场玩家对战后再获得1个",
+        "rating": null
+      },
+      {
+        "name": "新纪元+",
+        "tier": "金色",
+        "category": "经济",
+        "stages": [
+          "3-2"
+        ],
+        "desc": "立刻以及每阶段开始时获得8经验和2次免费刷新",
+        "rating": null
+      },
+      {
+        "name": "飞升",
+        "tier": "金色",
+        "category": "战力",
+        "stages": [],
+        "desc": "战斗开始12秒后弈子获得35%伤害增幅",
+        "rating": null
+      },
+      {
+        "name": "棱彩门票",
+        "tier": "棱彩",
+        "category": "经济",
+        "stages": [
+          "2-1",
+          "3-2"
+        ],
+        "desc": "每次商店刷新有45%几率获得1次免费刷新",
+        "rating": null
+      },
+      {
+        "name": "棱彩命运",
+        "tier": "棱彩",
+        "category": "其他",
+        "stages": [
+          "2-1"
+        ],
+        "desc": "获得1个随机棱彩阶强化符文和2金币",
+        "rating": null
+      }
+    ],
+    "stages": "见 stage_structure.augment_rounds；samples 的 stages 为该符文可出现阶段"
+  },
+  "rules": {
+    "max_level": {
+      "value": 11,
+      "confidence": "high",
+      "source": "多个赛季资料：S19等级上限提升到11级"
+    },
+    "level_xp_table": {
+      "value": null,
+      "confidence": "unknown",
+      "source": "S19升级经验表未取得（往季资料互相矛盾，已弃用）；11级升满约999经验见于单一来源，未核实"
+    },
+    "shop_odds_by_level": {
+      "value": null,
+      "confidence": "unknown",
+      "source": "S19各等级刷新概率表未取得（往季资料互相矛盾，已弃用）"
+    },
+    "reroll_cost": {
+      "value": 2,
+      "confidence": "default_unverified",
+      "source": "往季通用值，S19未核实"
+    },
+    "buy_xp": {
+      "value": {
+        "gold": 4,
+        "xp": 4
+      },
+      "confidence": "default_unverified",
+      "source": "往季通用值；S19有强化符文写「购买经验值的费用减少1」，说明存在基础费用"
+    },
+    "passive_xp_per_round": {
+      "value": 2,
+      "confidence": "default_unverified",
+      "source": "往季通用值，S19未核实"
+    },
+    "interest": {
+      "value": {
+        "per_gold": 10,
+        "cap": 5
+      },
+      "confidence": "default_unverified",
+      "source": "往季通用值，S19未核实"
+    },
+    "board_size_by_level": {
+      "value": null,
+      "confidence": "unknown",
+      "source": "通常等于等级；11级是否更多未核实"
+    },
+    "pool_copies_per_champion": {
+      "value": null,
+      "confidence": "unknown",
+      "source": "S19含7费与解锁机制，往季张数不能直接沿用"
+    },
+    "champions_by_cost": {
+      "value": {
+        "1": 15,
+        "2": 18,
+        "3": 16,
+        "4": 22,
+        "5": 19,
+        "7": 4
+      },
+      "confidence": "high",
+      "source": "多个来源一致，共94名"
+    },
+    "locked_champions": {
+      "value": 32,
+      "confidence": "high",
+      "source": "需局内任务解锁，解锁后下一次商店刷新必出现"
+    }
+  },
+  "stage_structure": {
+    "augment_rounds": {
+      "value": [
+        "2-1",
+        "3-2",
+        "4-2"
+      ],
+      "confidence": "medium",
+      "source": "由强化符文可出现阶段标注（2-1/3-2/4-2）推得，未见官方说明"
+    },
+    "pve_rounds": {
+      "value": null,
+      "confidence": "unknown",
+      "source": ""
+    },
+    "carousel_rounds": {
+      "value": null,
+      "confidence": "unknown",
+      "source": ""
+    },
+    "prep_phase_seconds": {
+      "value": null,
+      "confidence": "unknown",
+      "source": "需在游戏内实测"
+    }
+  },
+  "comps": []
+}
