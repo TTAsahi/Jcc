@@ -29,3 +29,36 @@
 
 **下一步**
 - 用户在真机完成 M0 验收后，开始 M1（授权流 + FrameSource）。
+
+## M1 授权流 + FrameSource + 实时预览
+
+**完成项**
+- 授权体检：首页顶部状态条（无障碍 / 悬浮窗 / 录屏），点击进入「授权体检与预览」页；该页可一键跳转无障碍设置、悬浮窗设置、通知授权，并可发起 / 停止录屏授权。悬浮窗与通知权限在从系统页返回（ON_RESUME）时刷新。
+- `FrameSource` 抽象（`Flow<Frame>` + `captureOnce()`），两个后端：
+  - `AccessibilityScreenshotSource`（默认）：`takeScreenshot` → 拷贝为 ARGB_8888 软件位图，立即 close HardwareBuffer 并 recycle 硬件位图；≥500ms 节流；`INTERVAL_TIME_SHORT` 退避 500ms 重试最多 2 次；错误码映射为中文提示；受保护窗口提示「该应用禁止截屏，两个采集后端都无法获取画面」且不建议切换后端。
+  - `MediaProjectionSource`（备选）：`ProjectionService` 前台服务（先 startForeground 再取 MediaProjection，注册 Callback，onStop 通知上层重新授权）+ VirtualDisplay + ImageReader（RGBA_8888，maxImages=2，Image 用完 close），处理 rowStride padding；Android 14 同一 MediaProjection 只能建一次 VirtualDisplay，旋转时用 `resize` + 换 Surface。
+- `FramePipeline`：黑屏检测 → 保存原图 → 涂黑矩形 → 按设置长边降采样 → 保存发送图（JPEG 质量 80）；`FrameMeta` 记录时间戳、屏幕尺寸、原始截屏尺寸、发送图尺寸、涂黑矩形、两个文件路径、黑屏标记。
+- 实时预览（1 秒/帧）与「延时抓拍」（5 / 10 秒，倒计时期间可切到游戏；运行在应用级协程作用域，App 退到后台后仍会截图）。预览帧只保留最近 30 帧，抓拍帧不自动清理。
+- 清单：SYSTEM_ALERT_WINDOW、POST_NOTIFICATIONS、FOREGROUND_SERVICE、FOREGROUND_SERVICE_MEDIA_PROJECTION、无障碍服务声明（仅 `canTakeScreenshot`）、`ProjectionService`（`foregroundServiceType=mediaProjection`）。
+- 单元测试新增 4 组（节流 / 保留策略 / 行填充 / 降采样 / 涂黑换算 / 黑屏判定 / 错误提示 / 授权快照），均为与 Android 无关的纯逻辑。
+
+**未完成项 / 与 SPEC 的取舍**
+- 悬浮球要到 M4 才有：M1 完成了涂黑机制与元数据记录（`MaskProvider`，默认不涂任何区域），M4 接入真实矩形。
+- INTERNET / ACCESS_NETWORK_STATE 按 SPEC 属于 M2；手势能力（`canPerformGestures`）属于 M4，M1 没声明。
+- 「本地识别 / 发送图不送模型」的下游拦截属于后续里程碑；M1 只负责把 `suspectedBlack` 标出来并在预览页提示。
+
+**我自行取的数值（SPEC 没给，真机上不合适再调）**
+- 黑屏判定：采样 48×48 个点，平均亮度 < 8 且方差 < 4。
+- 预览间隔 1000ms；录屏后端等新帧上限 2000ms，超时用上一帧的拷贝（屏幕静止时 VirtualDisplay 不产生新帧）。
+- 原图用 JPEG 质量 95 保存（SPEC 只规定发送图质量 80；PNG 对每秒一帧的预览太慢）。
+
+**验证状态**
+- 本次开发沙盒没有 Android SDK、kotlinc，也无法联网，**没有在本地编译或运行任何测试**；括号配平做过脚本检查。需要在 GitHub Actions 上跑 `./gradlew assembleDebug testDebugUnitTest`，首次构建可能有编译错误，贴日志给我修。
+- 真机验收见验收清单（金铲铲能被截到画面是本里程碑的必过项）。
+
+**已知问题**
+- 无障碍截图 API 在部分国产 ROM 上可能返回内部错误；此时切换到录屏后端对照。
+- 录屏后端在 Android 14 上，授权失效后必须重新走授权弹窗，这是系统限制。
+
+**下一步**
+- 用户完成真机验收后进入 M2（模型层）。

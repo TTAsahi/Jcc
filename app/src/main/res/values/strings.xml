@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">金铲铲 AI 测试台</string>
+    <string name="a11y_service_label">金铲铲 AI 测试台</string>
+    <string name="a11y_service_description">仅用于对屏幕截图，以便在你自己的手机上分析游戏画面。不读取界面文字，不收集任何输入内容。</string>
 </resources>

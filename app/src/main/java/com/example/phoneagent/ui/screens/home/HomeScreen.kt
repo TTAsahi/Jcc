@@ -1,10 +1,12 @@
 package com.example.phoneagent.ui.screens.home
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -24,6 +26,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.phoneagent.core.capture.PermissionSnapshot
+import com.example.phoneagent.core.capture.ProjectionState
 import com.example.phoneagent.core.settings.AppSettings
 import com.example.phoneagent.ui.components.ErrorSnackbarEffect
 import com.example.phoneagent.ui.screens.label
@@ -31,7 +35,12 @@ import com.example.phoneagent.ui.screens.settings.SettingsViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(vm: SettingsViewModel, onOpenSettings: () -> Unit) {
+fun HomeScreen(
+    vm: SettingsViewModel,
+    permissions: PermissionSnapshot,
+    onOpenHealth: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val loadError by vm.loadError.collectAsStateWithLifecycle()
     val actionError by vm.actionError.collectAsStateWithLifecycle()
@@ -50,7 +59,7 @@ fun HomeScreen(vm: SettingsViewModel, onOpenSettings: () -> Unit) {
         Box(Modifier.padding(padding).fillMaxSize()) {
             val s = settings
             when {
-                s != null -> ConfigSummary(s)
+                s != null -> HomeContent(s, permissions, onOpenHealth)
                 loadError != null -> Text(
                     text = loadError.orEmpty(),
                     color = MaterialTheme.colorScheme.error,
@@ -67,11 +76,12 @@ fun HomeScreen(vm: SettingsViewModel, onOpenSettings: () -> Unit) {
 }
 
 @Composable
-private fun ConfigSummary(s: AppSettings) {
+private fun HomeContent(s: AppSettings, permissions: PermissionSnapshot, onOpenHealth: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        PermissionStatusBar(permissions, onOpenHealth)
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("当前配置", style = MaterialTheme.typography.titleMedium)
@@ -102,5 +112,28 @@ private fun RiskDialog(onConfirm: () -> Unit) {
             )
         },
         confirmButton = { TextButton(onClick = onConfirm) { Text("我已了解") } },
+    )
+}
+
+/** 顶部授权状态条（SPEC 八.1）；点击进入体检详情。 */
+@Composable
+private fun PermissionStatusBar(p: PermissionSnapshot, onClick: () -> Unit) {
+    Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("授权状态（点击查看详情与预览）", style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                StatusChip("无障碍", p.accessibilityConnected)
+                StatusChip("悬浮窗", p.overlayGranted)
+                StatusChip("录屏", p.projection == ProjectionState.ACTIVE)
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatusChip(name: String, ok: Boolean) {
+    Text(
+        text = "$name ${if (ok) "✓" else "✗"}",
+        color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
     )
 }
