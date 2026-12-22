@@ -62,3 +62,37 @@
 
 **下一步**
 - 用户完成真机验收后进入 M2（模型层）。
+
+## M2-A 模型层（网络、协议适配、解析、记账；界面放在 M2-B）
+
+**完成项**
+- 四种协议适配（`RequestBuilders` / `ResponseParsers` / `StreamDecoders`）：OpenAI 兼容、Anthropic、Gemini、Ollama。纯函数、无 Android 依赖，可 JVM 单测；代码里没有任何厂商判断，差异只通过 `ProviderConfig` 与 `extraBodyJson` 表达。
+- `UrlResolver`（唯一实现）：去空白与末尾 `/`、完整 URL 直通、路径段重叠去重、Gemini `{modelId}` 替换与流式地址、404/405 备选 baseUrl 探测。
+- `ExtraBodyMerger`：extraBodyJson 深合并，保留字段（含 `generationConfig.temperature` 这类嵌套路径）不可覆盖，被忽略的键路径回报给 UI；extraHeaders 解析。
+- `ModelClient`：`decide` / `complete` / `stream` / `testConnection`（含 404 探测与已尝试地址列表）/ `fetchModels`。429 与 5xx 指数退避重试最多 2 次；解析失败重试 1 次。
+- 解析层：`ActionParser`（容错提取第一个完整 JSON 对象、字段与坐标越界校验、布局动作顺序截断、数量上限 5）、`CoordinateMapper`、`PromptBuilder`（按坐标模式注入坐标说明与黑色矩形说明）。
+- 错误翻译：EPERM / 域名解析 / TLS / cleartext / 401·403 / 404 / 405 / 429 / 超时 / 400 图片相关 / HTML 响应，全部中文，附脱敏后的请求地址、状态码与响应前 200 字；`Redactor` 脱敏密钥、Bearer、`key=` 查询参数。
+- 用量记账：`UsageRecord` 每次调用一条，token 缺失为 null；Gemini 的思考 token 计入输出；成本按单价估算，缺 usage 或缺单价为 null。
+- 存储：`ModelDatabase`（独立的 `models.db`，含 Provider、角色绑定、用量记录）；API Key 放 `EncryptedSharedPreferences`，不进 Room 与日志；`ModelRepository` 统一入口并负责角色参数覆盖。
+- http 放行：manifest 声明 INTERNET / ACCESS_NETWORK_STATE 与 `usesCleartextTraffic`；应用层 `CleartextPolicy`：https 放行，http 仅限 Ollama、内网地址、或设置里打开了「允许 http」。
+- 依赖新增：OkHttp 4.12.0、kotlinx-serialization-json 1.6.3、security-crypto 1.1.0-alpha06。
+
+**我自行取的取舍（SPEC 没写，需要你知道）**
+- 模型层用**独立数据库文件** `models.db`，不动 M0 的设置库，避免手写迁移出错；M2-B 的对话库同样单独建。
+- `DecisionRequest` 里的图片是已落盘的发送图 **JPEG 字节**（不是 Bitmap），与实际发送的内容完全一致，并附原图尺寸用于坐标映射。
+- 解析失败的处理：**任何一个动作非法，整步按 parse_error 处理**，重试 1 次，仍失败则跳过该步（不执行半截计划）。
+- 布局动作的判定需要 M8 的热区配置，所以 `ActionParser` 接受注入的判定函数，默认全部视为稳定动作；截断逻辑已单测。
+- 默认值：coordinateMode = NORM_1000，超时 60 秒，maxTokens 800，maxTokensField = max_tokens，streaming 开启。
+- 工具调用转换（tools / ToolCall）与「测试工具调用」按钮按 SPEC 属于 M5B，不在 M2。
+- 角色绑定里的「是否允许思考」目前只存储，评测分组在 M9 使用。
+
+**未完成项（M2-B）**
+- 模型管理页（含实际请求地址预览、测试连通与一键写回、拉取模型列表、坐标自检）、首页基础对话（流式、会话存储）、单帧问答页、角色绑定界面。
+
+**验证状态**
+- 本次沙盒没有 Android SDK、kotlinc，也无法联网，**没有编译或运行任何测试**，只做了括号配平检查。需要在 GitHub Actions 跑 `assembleDebug testDebugUnitTest`，首次构建可能有编译错误，贴日志给我修。
+- 新增单测 9 组：UrlResolver、RequestBuilders、响应解析、流式解码、ActionParser / CoordinateMapper / PromptBuilder、错误翻译 / 脱敏 / 明文策略 / 重试 / 成本、ModelClient（假传输层）。
+- 真机上没有新的界面可测；M2-A 构建通过且 M0、M1 功能不回退（首页状态条、抓拍）即视为通过。
+
+**下一步**
+- 构建通过后进入 M2-B。

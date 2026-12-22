@@ -10,8 +10,14 @@ import com.example.phoneagent.capture.FrameStore
 import com.example.phoneagent.capture.MediaProjectionSource
 import com.example.phoneagent.capture.NoMask
 import com.example.phoneagent.capture.PermissionReader
+import com.example.phoneagent.core.model.Transport
+import com.example.phoneagent.data.ApiKeyStore
 import com.example.phoneagent.data.AppDatabase
+import com.example.phoneagent.data.EncryptedApiKeyStore
+import com.example.phoneagent.data.ModelDatabase
+import com.example.phoneagent.data.ModelRepository
 import com.example.phoneagent.data.SettingsRepository
+import com.example.phoneagent.net.OkHttpTransport
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -33,6 +39,19 @@ class AppContainer(private val context: Context) {
         Room.databaseBuilder(context, AppDatabase::class.java, "phoneagent.db").build()
     }
     val settingsRepository: SettingsRepository by lazy { SettingsRepository(database.settingDao()) }
+
+    // 模型层使用独立的数据库文件，避免手写迁移
+    private val modelDatabase: ModelDatabase by lazy {
+        Room.databaseBuilder(context, ModelDatabase::class.java, "models.db").build()
+    }
+    private val apiKeyStore: ApiKeyStore by lazy { EncryptedApiKeyStore(context) }
+
+    /** OkHttpClient 只建一个（SPEC 九）。 */
+    val transport: Transport by lazy { OkHttpTransport() }
+
+    val modelRepository: ModelRepository by lazy {
+        ModelRepository(modelDatabase, apiKeyStore, transport, settingsRepository)
+    }
 
     /** 应用级协程作用域：延时抓拍要在 App 切到后台（用户去玩游戏）之后继续运行。 */
     val appScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

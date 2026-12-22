@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -14,7 +15,7 @@ android {
         minSdk = 30
         targetSdk = 34
         versionCode = 1
-        versionName = "0.0.1-M1"
+        versionName = "0.0.2-M2A"
     }
 
     buildTypes {
@@ -49,6 +50,10 @@ dependencies {
     ksp(libs.room.compiler)
 
     implementation(libs.coroutines.android)
+
+    implementation(libs.okhttp)
+    implementation(libs.serialization.json)
+    implementation(libs.security.crypto)
 
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
